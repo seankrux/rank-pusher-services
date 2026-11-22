@@ -3,54 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website Build Intake | The Rank Pusher</title>
-<meta name="description" content="Client intake form for a website build with The Rank Pusher.">
+<title>Website Build Intake | Sean Guillermo</title>
+<meta name="description" content="Client intake form for a website build with Sean Guillermo. SEO, AI visibility, and automation. 14 years in SEO (since 2012).">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="/logo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
 <style>
-:root{--n9:#051A3D;--n8:#0B234C;--o7:#003D5C;--t4:#28C0B0;--g3:#ECC05E;--mist:#EAF2F8;--ink:#0A2048;--line:#c6d4e3;--muted:#41557a}
+:root{
+  --bg:#03040b;
+  --text:#ffffff;
+  --muted:#cbd5e1;
+  --accent:#eab308;
+  --accent-2:#fcd34d;
+  --accent-3:#b45309;
+  --card:#0f172a;
+  --glass:rgba(255,255,255,0.03);
+  --border:rgba(255,255,255,0.08);
+  --line:rgba(255,255,255,0.12);
+  --font-sans:var(--font-geist), system-ui, sans-serif;
+  --font-display:var(--font-fraunces), Georgia, serif;
+}
+@font-face{font-family:Geist;src:url("/fonts/geist-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Geist;src:url("/fonts/geist-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Fraunces;src:url("/fonts/fraunces-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Fraunces;src:url("/fonts/fraunces-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+:root{--font-geist:Geist;--font-fraunces:Fraunces}
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--mist);line-height:1.55}
-h1,h2,legend{font-family:Outfit,Inter,sans-serif;line-height:1.2;margin:0}
-.hero{background:linear-gradient(135deg,var(--n9),var(--o7));color:#fff;padding:32px 20px 40px}
-.wrap{max-width:760px;margin:0 auto}
-.hero img{width:88px;height:88px;object-fit:contain;border-radius:16px;background:#fff;padding:6px}
-.hero h1{font-size:clamp(28px,5vw,40px);margin:16px 0 8px}
-.hero p{margin:0;max-width:640px;color:#d5e4f2;font-size:16px}
-.progress{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
-.bar{height:6px;background:#d7e3ee}
-.bar > span{display:block;height:100%;width:0;background:var(--t4);transition:width .2s ease}
-.note-row{padding:10px 20px;font-size:13px;color:var(--muted)}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font-family:var(--font-sans);line-height:1.55}
+h1,h2,legend,.wordmark{font-family:var(--font-display);line-height:1.2;margin:0}
+a{color:var(--accent-2)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(3,4,11,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--glass-border, var(--border));padding:14px 20px}
+.nav-inner,.wrap{max-width:760px;margin:0 auto}
+.wordmark{display:flex;align-items:center;gap:0.8rem;color:#fff;text-decoration:none;font-size:1.35rem;font-weight:800}
+.wordmark img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#0f172a}
+.text-gradient{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
+.hero{padding:36px 20px 12px}
+.hero h1{font-size:clamp(30px,6vw,44px);font-weight:800;margin:0 0 12px}
+.hero p{margin:0;max-width:640px;color:var(--muted);font-size:16px}
+.progress{position:sticky;top:69px;z-index:10;background:rgba(3,4,11,0.92);border-bottom:1px solid var(--border)}
+.bar{height:4px;background:rgba(255,255,255,0.08)}
+.bar > span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .2s ease}
+.note-row{padding:8px 20px;font-size:13px;color:var(--muted)}
 form{padding:24px 20px 80px}
-.card{background:#fff;border-radius:16px;padding:24px;margin:0 0 20px;box-shadow:0 8px 24px rgba(5,26,61,.08)}
-.card h2{color:var(--n9);font-size:22px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin:0 0 20px}
+.card h2{color:#fff;font-size:22px;font-weight:700;margin-bottom:16px}
 .field{margin:0 0 18px}
-label,legend{font-weight:600;display:block;margin:0 0 6px;color:var(--n9)}
-.req{color:#b3261e}
-input[type=text],input[type=email],input[type=tel],input[type=url],textarea,.other-text{width:100%;padding:12px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+label,legend{font-weight:600;display:block;margin:0 0 6px;color:#fff;font-family:var(--font-sans)}
+.req{color:#f87171}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea,.other-text{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;background:rgba(255,255,255,0.03);color:#fff}
 textarea{min-height:96px;resize:vertical}
-input:focus,textarea:focus{outline:2px solid var(--t4);border-color:var(--t4)}
+input:focus,textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
 .help{font-size:13px;color:var(--muted);font-weight:400;margin:6px 0 0}
 .choices{display:grid;gap:8px}
-.choice{display:flex;gap:10px;align-items:flex-start;font-weight:500;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fff}
-.choice:has(input:checked){border-color:var(--t4);background:#e8faf7}
-.choice input{margin-top:3px;accent-color:var(--t4)}
-.choice.other{margin-top:4px}
+.choice{display:flex;gap:10px;align-items:flex-start;font-weight:500;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--glass)}
+.choice:has(input:checked){border-color:var(--accent);background:rgba(234,179,8,0.12)}
+.choice input{margin-top:3px;accent-color:var(--accent)}
 .other-text{margin-top:8px}
-.warn{background:#fff6dc;border:1px solid var(--g3);color:#5c4a12;border-radius:12px;padding:14px 16px;margin:0 0 20px;font-size:14px}
+.warn{background:rgba(180,83,9,0.18);border:1px solid var(--accent-3);color:#fde68a;border-radius:12px;padding:14px 16px;margin:0 0 20px;font-size:14px}
 .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
-.actions{position:sticky;bottom:0;background:linear-gradient(transparent, var(--mist) 30%);padding:16px 0 8px}
-button.btn{display:inline-block;background:var(--t4);color:var(--n9);font-weight:700;padding:14px 22px;border-radius:10px;border:0;cursor:pointer;font-size:16px;width:100%;font-family:inherit}
+.actions{position:sticky;bottom:0;background:linear-gradient(transparent, var(--bg) 30%);padding:16px 0 8px}
+button.btn{display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;padding:14px 22px;border-radius:10px;border:0;cursor:pointer;font-size:16px;width:100%;font-family:inherit}
 button.btn:disabled{opacity:.6;cursor:wait}
-.err{color:#b3261e;font-size:14px;margin:8px 0 0}
-.next{background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(5,26,61,.08)}
+.err{color:#f87171;font-size:14px;margin:8px 0 0}
+.next{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px}
 .next h2{margin-bottom:10px}
-.next ol{margin:8px 0 0;padding-left:20px}
-footer{background:var(--n9);color:#c9d6e6;padding:28px 20px;font-size:14px}
-footer a{color:#bff3ec}
+.next ol{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+footer.site{border-top:1px solid var(--border);padding:32px 20px;color:var(--muted);font-size:14px}
+footer.site .wordmark{margin-bottom:12px;font-size:1.35rem}
+footer.site p{margin:0 0 8px}
+footer.site a{color:var(--accent-2);text-decoration:none}
+footer.site a:hover{text-decoration:underline}
 @media (min-width:640px){
   .choices{grid-template-columns:1fr 1fr}
   .choices .other, .other-text{grid-column:1 / -1}
@@ -59,11 +81,16 @@ footer a{color:#bff3ec}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-  <img src="/logo.jpg" alt="The Rank Pusher logo" width="88" height="88">
-  <h1>Website Build Intake</h1>
-  <p>Thanks for choosing The Rank Pusher. This form takes about 10 minutes. Your answers help us build a site that looks great, loads fast, and ranks. Fields marked <strong>*</strong> are required. If you don't know an answer, write "not sure" and we'll help on the kickoff call.</p>
+<header class="nav"><div class="nav-inner">
+  <a class="wordmark" href="https://www.seanguillermo.com">
+    <img src="/avatar.jpg" alt="Sean Guillermo" width="40" height="40">
+    <span>Sean <span class="text-gradient">Guillermo.</span></span>
+  </a>
 </div></header>
+<section class="hero"><div class="wrap">
+  <h1>Website Build Intake</h1>
+  <p>Thanks for reaching out. I am Sean Guillermo, 14 years in SEO (since 2012). I help with SEO, AI visibility, and automation. This form takes about 10 minutes. Your answers help me build a site that looks great, loads fast, and ranks. Fields marked <strong>*</strong> are required. If you don't know an answer, write "not sure" and we'll help on the kickoff call.</p>
+</div></section>
 <div class="progress"><div class="bar" aria-hidden="true"><span id="bar"></span></div><div class="note-row wrap" id="progLabel">Section 1 of 10</div></div>
 <form class="wrap" id="intake" method="post" action="/api/submit" novalidate>
   <div class="hp" aria-hidden="true"><label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
@@ -159,7 +186,14 @@ footer a{color:#bff3ec}
   </section>
   <div class="actions"><button class="btn" type="submit" id="submitBtn">Submit intake form</button><p class="err" id="formError" hidden></p></div>
 </form>
-<footer><div class="wrap">The Rank Pusher · Website builds, local SEO and AI visibility · <a href="https://www.seanguillermo.com">seanguillermo.com</a></div></footer>
+<footer class="site"><div class="wrap">
+  <a class="wordmark" href="https://www.seanguillermo.com">
+    <img src="/avatar.jpg" alt="" width="40" height="40">
+    <span>Sean <span class="text-gradient">Guillermo.</span></span>
+  </a>
+  <p>14 years in SEO (since 2012). SEO, AI visibility, and automation.</p>
+  <p><a href="https://www.seanguillermo.com">seanguillermo.com</a> · <a href="mailto:inbox@seanguillermo.com">inbox@seanguillermo.com</a></p>
+</div></footer>
 <script>
 (function(){
   const form = document.getElementById('intake');
@@ -168,7 +202,7 @@ footer a{color:#bff3ec}
   const sections = Array.from(document.querySelectorAll('section.card'));
   const errorBox = document.getElementById('formError');
   function updateProgress(){
-    const y = window.scrollY + 120;
+    const y = window.scrollY + 140;
     let current = 1;
     sections.forEach((s,i) => { if (s.offsetTop <= y) current = i+1; });
     bar.style.width = (current / sections.length * 100) + '%';

@@ -1,6 +1,7 @@
 const ASSET_INDEX = "asset:index.html";
 const ASSET_SUCCESS = "asset:success.html";
 const ASSET_LOGO = "asset:logo.jpg";
+const ASSET_FAVICON = "asset:favicon.ico";
 const INDEX_PREFIX = "sub:";
 const META_LIST = "meta:ids";
 const ADMIN_KEY_HASH = "e492d0df369c9f25823ae089907bd28afcb32983c0b6c51558f0a69c446cecba";
@@ -23,8 +24,22 @@ export default {
       if (request.method === "GET" && (path === "/success" || path === "/success.html")) {
         return await asset(env, ASSET_SUCCESS, "text/html; charset=utf-8");
       }
-      if (request.method === "GET" && (path === "/logo.jpg" || path === "/logo.png")) {
+      if (request.method === "GET" && (path === "/logo.jpg" || path === "/logo.png" || path === "/avatar.jpg")) {
         return await asset(env, ASSET_LOGO, "image/jpeg", 86400);
+      }
+      if (request.method === "GET" && path === "/favicon.ico") {
+        return await asset(env, ASSET_FAVICON, "image/x-icon", 86400);
+      }
+      if (request.method === "GET" && path.startsWith("/fonts/")) {
+        const name = path.slice("/fonts/".length);
+        const fonts = {
+          "geist-400.woff2": "asset:fonts/geist-400.woff2",
+          "geist-600.woff2": "asset:fonts/geist-600.woff2",
+          "fraunces-700.woff2": "asset:fonts/fraunces-700.woff2",
+          "fraunces-800.woff2": "asset:fonts/fraunces-800.woff2",
+        };
+        if (!fonts[name]) return new Response("Not found", { status: 404 });
+        return await asset(env, fonts[name], "font/woff2", 31536000);
       }
       if (request.method === "POST" && path === "/api/submit") {
         return await handleSubmit(request, env);
@@ -225,6 +240,6 @@ async function renderAdmin(env) {
     const testFlag = /TEST/i.test(JSON.stringify(a)) ? " <em>(possible TEST)</em>" : "";
     return "<article class=\"card\"><h2>" + escapeHtml(a.business_name || a.full_name || row.id) + testFlag + "</h2><p class=\"meta\">" + escapeHtml(row.created_at) + " · " + escapeHtml(a.email || "") + " · id " + escapeHtml(row.id) + "</p><table>" + rows + "</table><form method=\"post\" action=\"/api/delete\" onsubmit=\"return del(event, '" + escapeHtml(row.id) + "')\"><button type=\"submit\">Delete this submission</button></form></article>";
   }).join("") || "<p>No submissions yet.</p>";
-  const html = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Intake submissions | The Rank Pusher</title><style>body{font-family:Inter,system-ui,sans-serif;background:#EAF2F8;color:#0A2048;margin:0}header{background:#051A3D;color:#fff;padding:20px}.wrap{max-width:900px;margin:0 auto;padding:0 16px}.card{background:#fff;border-radius:12px;padding:16px;margin:16px auto;max-width:900px;box-shadow:0 8px 24px rgba(5,26,61,.08)}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;width:220px;vertical-align:top;padding:6px 8px 6px 0;color:#051A3D}td{padding:6px 0;white-space:pre-wrap}.meta{color:#41557a;font-size:13px}button{background:#28C0B0;border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer}a{color:#bff3ec}</style></head><body><header><div class=\"wrap\"><h1>Website build intake submissions</h1><p>" + items.length + ' stored. <a href="/api/export">Download JSON</a></p></div></header>' + cards + "<script>async function del(e, id){e.preventDefault();if(!confirm('Delete this submission?')) return false;const key = new URLSearchParams(location.search).get('key') || '';const res = await fetch('/api/delete?key=' + encodeURIComponent(key), {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({id})});const j = await res.json();if(!res.ok){ alert(j.error || 'Delete failed'); return false;}location.reload();return false;}document.querySelectorAll('a[href=\"/api/export\"]').forEach(a => {const key = new URLSearchParams(location.search).get('key') || '';a.href = '/api/export?key=' + encodeURIComponent(key);});</script></body></html>";
+  const html = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Intake submissions | Sean Guillermo</title><style>body{font-family:system-ui,sans-serif;background:#03040b;color:#fff;margin:0}header{background:#0f172a;color:#fff;padding:20px;border-bottom:1px solid rgba(255,255,255,.08)}.wrap{max-width:900px;margin:0 auto;padding:0 16px}.card{background:#0f172a;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px;margin:16px auto;max-width:900px}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;width:220px;vertical-align:top;padding:6px 8px 6px 0;color:#fcd34d}td{padding:6px 0;white-space:pre-wrap;color:#cbd5e1}.meta{color:#cbd5e1;font-size:13px}button{background:#eab308;color:#03040b;border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer}a{color:#fcd34d}</style></head><body><header><div class=\"wrap\"><h1>Website build intake submissions</h1><p>" + items.length + ' stored. <a href="/api/export">Download JSON</a></p></div></header>' + cards + "<script>async function del(e, id){e.preventDefault();if(!confirm('Delete this submission?')) return false;const key = new URLSearchParams(location.search).get('key') || '';const res = await fetch('/api/delete?key=' + encodeURIComponent(key), {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({id})});const j = await res.json();if(!res.ok){ alert(j.error || 'Delete failed'); return false;}location.reload();return false;}document.querySelectorAll('a[href=\"/api/export\"]').forEach(a => {const key = new URLSearchParams(location.search).get('key') || '';a.href = '/api/export?key=' + encodeURIComponent(key);});</script></body></html>";
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
 }
