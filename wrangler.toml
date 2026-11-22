@@ -1,0 +1,8 @@
+name = "rank-pusher-services"
+main = "src/worker.js"
+compatibility_date = "2026-11-22"
+account_id = "7a7a08127b6d6744c838413b4473ecf1"
+
+[[kv_namespaces]]
+binding = "INTAKE"
+id = "2f8b4b6849bb4305b7d8542b336b3c54"
