@@ -7,30 +7,28 @@ const META_LIST = "meta:ids";
 const ADMIN_KEY_HASH = "e492d0df369c9f25823ae089907bd28afcb32983c0b6c51558f0a69c446cecba";
 
 const REQUIRED = [
-  "full_name","email","business_name","business_address","areas_served","signoff",
-  "what_you_do","products_services","ideal_customer","why_choose_you","competitors",
-  "site_type","main_goals","one_action","pages_needed","has_logo","sites_you_like",
-  "brand_feel","photos_videos","who_writes","domain","platform","launch_date","budget"
+  "full_name","email","business_name","products_services","main_goals"
 ];
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
+    const read = request.method === "GET" || request.method === "HEAD";
     try {
-      if (request.method === "GET" && (path === "/" || path === "/website-intake" || path === "/index.html")) {
-        return await asset(env, ASSET_INDEX, "text/html; charset=utf-8");
+      if (read && (path === "/" || path === "/website-intake" || path === "/index.html")) {
+        return await asset(env, ASSET_INDEX, "text/html; charset=utf-8", 0, request.method);
       }
-      if (request.method === "GET" && (path === "/success" || path === "/success.html")) {
-        return await asset(env, ASSET_SUCCESS, "text/html; charset=utf-8");
+      if (read && (path === "/success" || path === "/success.html")) {
+        return await asset(env, ASSET_SUCCESS, "text/html; charset=utf-8", 0, request.method);
       }
-      if (request.method === "GET" && (path === "/logo.jpg" || path === "/logo.png" || path === "/avatar.jpg")) {
-        return await asset(env, ASSET_LOGO, "image/jpeg", 86400);
+      if (read && (path === "/logo.jpg" || path === "/logo.png" || path === "/avatar.jpg")) {
+        return await asset(env, ASSET_LOGO, "image/jpeg", 86400, request.method);
       }
-      if (request.method === "GET" && path === "/favicon.ico") {
-        return await asset(env, ASSET_FAVICON, "image/x-icon", 86400);
+      if (read && path === "/favicon.ico") {
+        return await asset(env, ASSET_FAVICON, "image/x-icon", 86400, request.method);
       }
-      if (request.method === "GET" && path.startsWith("/fonts/")) {
+      if (read && path.startsWith("/fonts/")) {
         const name = path.slice("/fonts/".length);
         const fonts = {
           "geist-400.woff2": "asset:fonts/geist-400.woff2",
@@ -39,7 +37,7 @@ export default {
           "fraunces-800.woff2": "asset:fonts/fraunces-800.woff2",
         };
         if (!fonts[name]) return new Response("Not found", { status: 404 });
-        return await asset(env, fonts[name], "font/woff2", 31536000);
+        return await asset(env, fonts[name], "font/woff2", 31536000, request.method);
       }
       if (request.method === "POST" && path === "/api/submit") {
         return await handleSubmit(request, env);
@@ -59,7 +57,7 @@ export default {
         if (request.method === "POST") return await deleteOne(request, env);
         return methodNotAllowed();
       }
-      if (request.method === "GET" && path === "/robots.txt") {
+      if (read && path === "/robots.txt") {
         return new Response("User-agent: *\nDisallow: /\n", { headers: { "content-type": "text/plain" } });
       }
       return new Response("Not found", { status: 404 });
@@ -78,13 +76,13 @@ function json(body, status = 200, extra = {}) {
 function methodNotAllowed() { return json({ error: "Method not allowed" }, 405); }
 function deny() { return json({ error: "Unauthorized" }, 401, { "www-authenticate": "Bearer realm=\"admin\"" }); }
 
-async function asset(env, key, type, cacheSec) {
+async function asset(env, key, type, cacheSec, method) {
   const val = await env.INTAKE.get(key, { type: "arrayBuffer" });
-  if (!val) return new Response("Asset missing", { status: 503 });
+  if (!val) return new Response(method === "HEAD" ? null : "Asset missing", { status: 503 });
   const headers = { "content-type": type };
   if (cacheSec) headers["cache-control"] = "public, max-age=" + cacheSec;
   else headers["cache-control"] = "no-cache";
-  return new Response(val, { headers });
+  return new Response(method === "HEAD" ? null : val, { status: 200, headers });
 }
 
 async function sha256hex(text) {

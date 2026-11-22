@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Website Build Intake | Sean Guillermo</title>
-<meta name="description" content="Client intake form for a website build with Sean Guillermo. SEO, AI visibility, and automation. 14 years in SEO (since 2012).">
+<meta name="description" content="Short website build intake for Sean Guillermo. SEO, AI visibility, and automation. 14 years in SEO (since 2012).">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <style>
@@ -19,64 +19,64 @@
   --glass:rgba(255,255,255,0.03);
   --border:rgba(255,255,255,0.08);
   --line:rgba(255,255,255,0.12);
-  --font-sans:var(--font-geist), system-ui, sans-serif;
-  --font-display:var(--font-fraunces), Georgia, serif;
+  --font-sans:Geist, system-ui, sans-serif;
+  --font-display:Fraunces, Georgia, serif;
 }
 @font-face{font-family:Geist;src:url("/fonts/geist-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:Geist;src:url("/fonts/geist-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:Fraunces;src:url("/fonts/fraunces-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:Fraunces;src:url("/fonts/fraunces-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
-:root{--font-geist:Geist;--font-fraunces:Fraunces}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text)}
 body{font-family:var(--font-sans);line-height:1.55}
-h1,h2,legend,.wordmark{font-family:var(--font-display);line-height:1.2;margin:0}
+h1,h2,.wordmark{font-family:var(--font-display);line-height:1.2;margin:0}
 a{color:var(--accent-2)}
-.nav{position:sticky;top:0;z-index:20;background:rgba(3,4,11,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--glass-border, var(--border));padding:14px 20px}
-.nav-inner,.wrap{max-width:760px;margin:0 auto}
+.nav{position:sticky;top:0;z-index:20;background:rgba(3,4,11,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 20px}
+.nav-inner,.wrap{max-width:720px;margin:0 auto}
 .wordmark{display:flex;align-items:center;gap:0.8rem;color:#fff;text-decoration:none;font-size:1.35rem;font-weight:800}
 .wordmark img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#0f172a}
 .text-gradient{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
-.hero{padding:36px 20px 12px}
-.hero h1{font-size:clamp(30px,6vw,44px);font-weight:800;margin:0 0 12px}
+.hero{padding:28px 20px 8px}
+.hero h1{font-size:clamp(28px,6vw,42px);font-weight:800;margin:0 0 10px}
 .hero p{margin:0;max-width:640px;color:var(--muted);font-size:16px}
-.progress{position:sticky;top:69px;z-index:10;background:rgba(3,4,11,0.92);border-bottom:1px solid var(--border)}
-.bar{height:4px;background:rgba(255,255,255,0.08)}
-.bar > span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .2s ease}
-.note-row{padding:8px 20px;font-size:13px;color:var(--muted)}
-form{padding:24px 20px 80px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin:0 0 20px}
-.card h2{color:#fff;font-size:22px;font-weight:700;margin-bottom:16px}
-.field{margin:0 0 18px}
-label,legend{font-weight:600;display:block;margin:0 0 6px;color:#fff;font-family:var(--font-sans)}
+.progress{padding:8px 20px 0}
+.bar{height:4px;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden}
+.bar > span{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .25s ease}
+.step-label{padding:8px 20px 0;font-size:13px;color:var(--muted)}
+form{padding:16px 20px 40px}
+.step{display:none}
+.step.on{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin:0 0 16px}
+.card h2{color:#fff;font-size:22px;font-weight:700;margin:0 0 6px}
+.lead{color:var(--muted);font-size:14px;margin:0 0 18px}
+.field{margin:0 0 16px}
+fieldset{border:0;padding:0;margin:0;min-inline-size:0}fieldset.field{margin:0 0 16px}legend{padding:0}label,legend{font-weight:600;display:block;margin:0 0 6px;color:#fff;font-family:var(--font-sans);font-size:14px}
 .req{color:#f87171}
-input[type=text],input[type=email],input[type=tel],input[type=url],textarea,.other-text{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;background:rgba(255,255,255,0.03);color:#fff}
-textarea{min-height:96px;resize:vertical}
+.opt{color:var(--muted);font-weight:500;font-size:12px}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;background:rgba(255,255,255,0.03);color:#fff}
+textarea{min-height:88px;resize:vertical}
 input:focus,textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
 .help{font-size:13px;color:var(--muted);font-weight:400;margin:6px 0 0}
-.choices{display:grid;gap:8px}
-.choice{display:flex;gap:10px;align-items:flex-start;font-weight:500;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--glass)}
-.choice:has(input:checked){border-color:var(--accent);background:rgba(234,179,8,0.12)}
-.choice input{margin-top:3px;accent-color:var(--accent)}
-.other-text{margin-top:8px}
-.warn{background:rgba(180,83,9,0.18);border:1px solid var(--accent-3);color:#fde68a;border-radius:12px;padding:14px 16px;margin:0 0 20px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:0;padding:8px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--glass);font-weight:500;font-size:14px;color:#fff;user-select:none}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip:has(input:checked){border-color:var(--accent);background:rgba(234,179,8,0.16);box-shadow:0 0 0 1px var(--accent)}
+.chip:focus-within{outline:2px solid var(--accent-2);outline-offset:2px}
+.hidden{display:none}
+.warn{background:rgba(180,83,9,0.18);border:1px solid var(--accent-3);color:#fde68a;border-radius:12px;padding:14px 16px;margin:16px 0 0;font-size:14px}
 .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
-.actions{position:sticky;bottom:0;background:linear-gradient(transparent, var(--bg) 30%);padding:16px 0 8px}
-button.btn{display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;padding:14px 22px;border-radius:10px;border:0;cursor:pointer;font-size:16px;width:100%;font-family:inherit}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;position:sticky;bottom:0;background:linear-gradient(transparent, var(--bg) 28%);padding:18px 0 8px}
+button.btn{background:var(--accent);color:var(--bg);font-weight:700;padding:13px 20px;border-radius:10px;border:0;cursor:pointer;font-size:16px;font-family:inherit;min-width:140px}
+button.btn.secondary{background:transparent;color:#fff;border:1px solid var(--line)}
 button.btn:disabled{opacity:.6;cursor:wait}
-.err{color:#f87171;font-size:14px;margin:8px 0 0}
-.next{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px}
-.next h2{margin-bottom:10px}
-.next ol{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+.err{color:#f87171;font-size:14px;margin:8px 0 0;width:100%}
 footer.site{border-top:1px solid var(--border);padding:32px 20px;color:var(--muted);font-size:14px}
 footer.site .wordmark{margin-bottom:12px;font-size:1.35rem}
 footer.site p{margin:0 0 8px}
 footer.site a{color:var(--accent-2);text-decoration:none}
 footer.site a:hover{text-decoration:underline}
-@media (min-width:640px){
-  .choices{grid-template-columns:1fr 1fr}
-  .choices .other, .other-text{grid-column:1 / -1}
-  button.btn{width:auto;min-width:260px}
+@media (max-width:639px){
+  button.btn{flex:1}
 }
 </style>
 </head>
@@ -89,102 +89,87 @@ footer.site a:hover{text-decoration:underline}
 </div></header>
 <section class="hero"><div class="wrap">
   <h1>Website Build Intake</h1>
-  <p>Thanks for reaching out. I am Sean Guillermo, 14 years in SEO (since 2012). I help with SEO, AI visibility, and automation. This form takes about 10 minutes. Your answers help me build a site that looks great, loads fast, and ranks. Fields marked <strong>*</strong> are required. If you don't know an answer, write "not sure" and we'll help on the kickoff call.</p>
+  <p>A short intake so I can scope your website build. I am Sean Guillermo, 14 years in SEO (since 2012). I help with SEO, AI visibility, and automation. Fields marked * are required. If you are not sure, skip it or pick Not sure.</p>
 </div></section>
-<div class="progress"><div class="bar" aria-hidden="true"><span id="bar"></span></div><div class="note-row wrap" id="progLabel">Section 1 of 10</div></div>
+<div class="wrap">
+  <div class="progress"><div class="bar" aria-hidden="true"><span id="bar"></span></div></div>
+  <div class="step-label" id="progLabel">Step 1 of 5: About you</div>
+</div>
 <form class="wrap" id="intake" method="post" action="/api/submit" novalidate>
   <div class="hp" aria-hidden="true"><label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
-<section class="card" id="section-1">
-  <h2>1. Contact and business basics</h2>
-  <div class="field"><label for="full_name">1. Your full name <span class="req">*</span></label><input id="full_name" name="full_name" type="text" required autocomplete="name"></div>
-<div class="field"><label for="email">2. Email <span class="req">*</span></label><input id="email" name="email" type="email" required autocomplete="email"></div>
-<div class="field"><label for="phone_whatsapp">3. Phone or WhatsApp</label><input id="phone_whatsapp" name="phone_whatsapp" type="tel" autocomplete="tel"></div>
-<div class="field"><label for="business_name">4. Business name (exactly as it appears on Google) <span class="req">*</span></label><input id="business_name" name="business_name" type="text" required autocomplete="organization"></div>
-<div class="field"><label for="business_address">5. Business address, or &quot;service area only&quot; if you don&#x27;t have a storefront <span class="req">*</span></label><textarea id="business_address" name="business_address" rows="3" required></textarea></div>
-<div class="field"><label for="areas_served">6. Areas you serve (cities, regions or countries) <span class="req">*</span></label><textarea id="areas_served" name="areas_served" rows="3" required></textarea></div>
-<div class="field"><label for="business_phone">7. Business phone number to show on the site</label><input id="business_phone" name="business_phone" type="tel"></div>
-<div class="field"><label for="business_hours">8. Business hours</label><input id="business_hours" name="business_hours" type="text" placeholder="Example: Mon-Fri 9am-6pm"></div>
-<div class="field"><label for="year_founded">9. Year founded</label><input id="year_founded" name="year_founded" type="text" placeholder="YYYY"></div>
-<div class="field"><label for="signoff">10. Who approves the work and gives final sign-off? <span class="req">*</span></label><input id="signoff" name="signoff" type="text" required></div>
-</section>
-<section class="card" id="section-2">
-  <h2>2. Your business</h2>
-  <div class="field"><label for="what_you_do">11. In one or two sentences, what do you do and who do you do it for? <span class="req">*</span></label><textarea id="what_you_do" name="what_you_do" rows="4" required></textarea></div>
-<div class="field"><label for="products_services">12. List your main products or services, most important first <span class="req">*</span></label><textarea id="products_services" name="products_services" rows="5" required></textarea></div>
-<div class="field"><label for="top_money_service">13. Which service or product makes you the most money?</label><input id="top_money_service" name="top_money_service" type="text"></div>
-<div class="field"><label for="ideal_customer">14. Who is your ideal customer? (age, location, type of business, budget) <span class="req">*</span></label><textarea id="ideal_customer" name="ideal_customer" rows="4" required></textarea></div>
-<div class="field"><label for="why_choose_you">15. Why do customers choose you over competitors? <span class="req">*</span></label><textarea id="why_choose_you" name="why_choose_you" rows="4" required></textarea></div>
-<div class="field"><label for="competitors">16. Name 2 or 3 competitors <span class="req">*</span></label><textarea id="competitors" name="competitors" rows="3" required></textarea></div>
-<div class="field"><label for="certs_awards">17. Any certifications, awards, licenses, memberships or guarantees we should show?</label><textarea id="certs_awards" name="certs_awards" rows="3"></textarea></div>
-</section>
-<section class="card" id="section-3">
-  <h2>3. Project goals</h2>
-  <fieldset class="field"><legend>18. Is this a new website or a redesign of an existing one? <span class="req">*</span></legend><div class="choices"><label class="choice" for="site_type_0"><input type="radio" id="site_type_0" name="site_type" value="New website" required><span>New website</span></label><label class="choice" for="site_type_1"><input type="radio" id="site_type_1" name="site_type" value="Redesign of an existing one"><span>Redesign of an existing one</span></label></div></fieldset>
-<div class="field"><label for="current_url">19. Current website URL (if any)</label><input id="current_url" name="current_url" type="url" placeholder="https://"></div>
-<fieldset class="field" data-required-group="main_goals"><legend>20. What is the main goal of the site? (pick all that apply) <span class="req">*</span></legend> <span class="help">Pick at least one.</span><div class="choices"><label class="choice" for="main_goals_0"><input type="checkbox" id="main_goals_0" name="main_goals" value="Get calls or quote requests" data-group="main_goals" data-required-group="1"><span>Get calls or quote requests</span></label><label class="choice" for="main_goals_1"><input type="checkbox" id="main_goals_1" name="main_goals" value="Book appointments" data-group="main_goals" data-required-group="1"><span>Book appointments</span></label><label class="choice" for="main_goals_2"><input type="checkbox" id="main_goals_2" name="main_goals" value="Sell products online" data-group="main_goals" data-required-group="1"><span>Sell products online</span></label><label class="choice" for="main_goals_3"><input type="checkbox" id="main_goals_3" name="main_goals" value="Build trust and credibility" data-group="main_goals" data-required-group="1"><span>Build trust and credibility</span></label><label class="choice" for="main_goals_4"><input type="checkbox" id="main_goals_4" name="main_goals" value="Rank on Google and show up in AI answers (ChatGPT, Google AI Overviews)" data-group="main_goals" data-required-group="1"><span>Rank on Google and show up in AI answers (ChatGPT, Google AI Overviews)</span></label><label class="choice other" for="main_goals_other"><input type="checkbox" id="main_goals_other" name="main_goals" value="Other" data-group="main_goals" data-other-for="main_goals_other_text"><span>Other</span></label><input class="other-text" id="main_goals_other_text" name="main_goals_other" type="text" placeholder="Please specify" disabled></div></fieldset>
-<div class="field"><label for="one_action">21. What is the ONE action you want visitors to take? (call, fill a form, book, buy) <span class="req">*</span></label><input id="one_action" name="one_action" type="text" required></div>
-<div class="field"><label for="success_measure">22. How will you measure success in the first 3 months? (example: 20 leads a month)</label><textarea id="success_measure" name="success_measure" rows="3"></textarea></div>
-<div class="field"><label for="dislike_current">23. What do you dislike about your current site, if you have one?</label><textarea id="dislike_current" name="dislike_current" rows="3"></textarea></div>
-</section>
-<section class="card" id="section-4">
-  <h2>4. Pages and features</h2>
-  <fieldset class="field" data-required-group="pages_needed"><legend>24. Which pages do you need? (pick all that apply) <span class="req">*</span></legend> <span class="help">Pick at least one.</span><div class="choices"><label class="choice" for="pages_needed_0"><input type="checkbox" id="pages_needed_0" name="pages_needed" value="Home" data-group="pages_needed" data-required-group="1"><span>Home</span></label><label class="choice" for="pages_needed_1"><input type="checkbox" id="pages_needed_1" name="pages_needed" value="About" data-group="pages_needed" data-required-group="1"><span>About</span></label><label class="choice" for="pages_needed_2"><input type="checkbox" id="pages_needed_2" name="pages_needed" value="Services (one page, or one page per service)" data-group="pages_needed" data-required-group="1"><span>Services (one page, or one page per service)</span></label><label class="choice" for="pages_needed_3"><input type="checkbox" id="pages_needed_3" name="pages_needed" value="Service area or location pages" data-group="pages_needed" data-required-group="1"><span>Service area or location pages</span></label><label class="choice" for="pages_needed_4"><input type="checkbox" id="pages_needed_4" name="pages_needed" value="Contact" data-group="pages_needed" data-required-group="1"><span>Contact</span></label><label class="choice" for="pages_needed_5"><input type="checkbox" id="pages_needed_5" name="pages_needed" value="Blog" data-group="pages_needed" data-required-group="1"><span>Blog</span></label><label class="choice" for="pages_needed_6"><input type="checkbox" id="pages_needed_6" name="pages_needed" value="FAQ" data-group="pages_needed" data-required-group="1"><span>FAQ</span></label><label class="choice" for="pages_needed_7"><input type="checkbox" id="pages_needed_7" name="pages_needed" value="Reviews or testimonials" data-group="pages_needed" data-required-group="1"><span>Reviews or testimonials</span></label><label class="choice" for="pages_needed_8"><input type="checkbox" id="pages_needed_8" name="pages_needed" value="Portfolio, gallery or case studies" data-group="pages_needed" data-required-group="1"><span>Portfolio, gallery or case studies</span></label><label class="choice" for="pages_needed_9"><input type="checkbox" id="pages_needed_9" name="pages_needed" value="Pricing" data-group="pages_needed" data-required-group="1"><span>Pricing</span></label><label class="choice" for="pages_needed_10"><input type="checkbox" id="pages_needed_10" name="pages_needed" value="Shop" data-group="pages_needed" data-required-group="1"><span>Shop</span></label><label class="choice other" for="pages_needed_other"><input type="checkbox" id="pages_needed_other" name="pages_needed" value="Other" data-group="pages_needed" data-other-for="pages_needed_other_text"><span>Other</span></label><input class="other-text" id="pages_needed_other_text" name="pages_needed_other" type="text" placeholder="Please specify" disabled></div></fieldset>
-<fieldset class="field"><legend>25. Which features do you need? (pick all that apply)</legend><div class="choices"><label class="choice" for="features_needed_0"><input type="checkbox" id="features_needed_0" name="features_needed" value="Contact or quote form" data-group="features_needed"><span>Contact or quote form</span></label><label class="choice" for="features_needed_1"><input type="checkbox" id="features_needed_1" name="features_needed" value="Online booking or calendar" data-group="features_needed"><span>Online booking or calendar</span></label><label class="choice" for="features_needed_2"><input type="checkbox" id="features_needed_2" name="features_needed" value="Live chat or WhatsApp button" data-group="features_needed"><span>Live chat or WhatsApp button</span></label><label class="choice" for="features_needed_3"><input type="checkbox" id="features_needed_3" name="features_needed" value="Online payments or e-commerce" data-group="features_needed"><span>Online payments or e-commerce</span></label><label class="choice" for="features_needed_4"><input type="checkbox" id="features_needed_4" name="features_needed" value="Newsletter signup" data-group="features_needed"><span>Newsletter signup</span></label><label class="choice" for="features_needed_5"><input type="checkbox" id="features_needed_5" name="features_needed" value="Google Maps embed" data-group="features_needed"><span>Google Maps embed</span></label><label class="choice" for="features_needed_6"><input type="checkbox" id="features_needed_6" name="features_needed" value="Google reviews feed" data-group="features_needed"><span>Google reviews feed</span></label><label class="choice" for="features_needed_7"><input type="checkbox" id="features_needed_7" name="features_needed" value="Multi-language" data-group="features_needed"><span>Multi-language</span></label><label class="choice" for="features_needed_8"><input type="checkbox" id="features_needed_8" name="features_needed" value="Member login" data-group="features_needed"><span>Member login</span></label><label class="choice other" for="features_needed_other"><input type="checkbox" id="features_needed_other" name="features_needed" value="Other" data-group="features_needed" data-other-for="features_needed_other_text"><span>Other</span></label><input class="other-text" id="features_needed_other_text" name="features_needed_other" type="text" placeholder="Please specify" disabled></div></fieldset>
-<div class="field"><label for="integrations">26. Tools the site must connect to (CRM, email marketing, booking app, payment gateway, n8n or Zapier automations)</label><textarea id="integrations" name="integrations" rows="3"></textarea></div>
-</section>
-<section class="card" id="section-5">
-  <h2>5. Design and brand</h2>
-  <fieldset class="field"><legend>27. Do you have a logo? <span class="req">*</span></legend><div class="choices"><label class="choice" for="has_logo_0"><input type="radio" id="has_logo_0" name="has_logo" value="Yes" required><span>Yes</span></label><label class="choice" for="has_logo_1"><input type="radio" id="has_logo_1" name="has_logo" value="No"><span>No</span></label><label class="choice" for="has_logo_2"><input type="radio" id="has_logo_2" name="has_logo" value="Not sure"><span>Not sure</span></label></div></fieldset>
-<div class="field"><label for="logo_files_link">Link to your logo or files (Google Drive, Dropbox)</label><input id="logo_files_link" name="logo_files_link" type="url" placeholder="https://"><p class="help">Please share a link. SVG or PNG is preferred for logos.</p></div>
-<div class="field"><label for="brand_colors">28. Brand colors (hex codes if you know them)</label><input id="brand_colors" name="brand_colors" type="text" placeholder="#051A3D, #28C0B0"></div>
-<div class="field"><label for="fonts">29. Fonts you use, if any</label><input id="fonts" name="fonts" type="text"></div>
-<div class="field"><label for="sites_you_like">30. Share 2 or 3 websites you like and say what you like about each <span class="req">*</span></label><textarea id="sites_you_like" name="sites_you_like" rows="5" required></textarea></div>
-<div class="field"><label for="sites_you_dont">31. Any websites or styles you do NOT want?</label><textarea id="sites_you_dont" name="sites_you_dont" rows="3"></textarea></div>
-<div class="field"><label for="brand_feel">32. Pick 3 words that describe how your brand should feel (example: premium, friendly, modern) <span class="req">*</span></label><input id="brand_feel" name="brand_feel" type="text" required></div>
-<fieldset class="field"><legend>33. Do you have your own photos and videos, or do you need stock images? <span class="req">*</span></legend><div class="choices"><label class="choice" for="photos_videos_0"><input type="radio" id="photos_videos_0" name="photos_videos" value="I have my own photos and videos" required><span>I have my own photos and videos</span></label><label class="choice" for="photos_videos_1"><input type="radio" id="photos_videos_1" name="photos_videos" value="I need stock images"><span>I need stock images</span></label><label class="choice" for="photos_videos_2"><input type="radio" id="photos_videos_2" name="photos_videos" value="A mix of both"><span>A mix of both</span></label><label class="choice" for="photos_videos_3"><input type="radio" id="photos_videos_3" name="photos_videos" value="Not sure"><span>Not sure</span></label></div></fieldset>
-</section>
-<section class="card" id="section-6">
-  <h2>6. Content</h2>
-  <fieldset class="field"><legend>34. Who will write the page text? <span class="req">*</span></legend><div class="choices"><label class="choice" for="who_writes_0"><input type="radio" id="who_writes_0" name="who_writes" value="I will provide all text" required><span>I will provide all text</span></label><label class="choice" for="who_writes_1"><input type="radio" id="who_writes_1" name="who_writes" value="I have some text, please improve it"><span>I have some text, please improve it</span></label><label class="choice" for="who_writes_2"><input type="radio" id="who_writes_2" name="who_writes" value="Please write it for me (SEO copywriting)"><span>Please write it for me (SEO copywriting)</span></label></div></fieldset>
-<div class="field"><label for="content_links">35. Please link any existing content: service descriptions, reviews, team bios, FAQs</label><textarea id="content_links" name="content_links" rows="4" placeholder="Paste Google Drive, Dropbox or other links"></textarea></div>
-<div class="field"><label for="keywords">36. Main keywords or phrases customers search to find you (example: &quot;plumber in Davao&quot;)</label><textarea id="keywords" name="keywords" rows="3"></textarea></div>
-<div class="field"><label for="testimonials">37. Do you have customer reviews or testimonials we can use, with permission?</label><textarea id="testimonials" name="testimonials" rows="3"></textarea></div>
-</section>
-<section class="card" id="section-7">
-  <h2>7. Domain, hosting and access</h2>
-  <div class="field"><label for="domain">38. Do you own a domain? Which one, and where is it registered? (GoDaddy, Namecheap, Cloudflare, etc.) <span class="req">*</span></label><textarea id="domain" name="domain" rows="3" required></textarea></div>
-<div class="field"><label for="hosting">39. Do you have hosting now? If yes, which provider?</label><input id="hosting" name="hosting" type="text"></div>
-<fieldset class="field"><legend>40. Preferred platform, if any <span class="req">*</span></legend><div class="choices"><label class="choice" for="platform_0"><input type="radio" id="platform_0" name="platform" value="WordPress" required><span>WordPress</span></label><label class="choice" for="platform_1"><input type="radio" id="platform_1" name="platform" value="Shopify"><span>Shopify</span></label><label class="choice" for="platform_2"><input type="radio" id="platform_2" name="platform" value="Webflow"><span>Webflow</span></label><label class="choice" for="platform_3"><input type="radio" id="platform_3" name="platform" value="Custom / Next.js"><span>Custom / Next.js</span></label><label class="choice" for="platform_4"><input type="radio" id="platform_4" name="platform" value="You decide"><span>You decide</span></label></div></fieldset>
-<div class="field"><label for="business_email_setup">41. Business email you use (Google Workspace, Microsoft 365, other)</label><input id="business_email_setup" name="business_email_setup" type="text"></div>
-<fieldset class="field"><legend>42. Do you have these set up? (pick all that apply)</legend><div class="choices"><label class="choice" for="setup_already_0"><input type="checkbox" id="setup_already_0" name="setup_already" value="Google Business Profile" data-group="setup_already"><span>Google Business Profile</span></label><label class="choice" for="setup_already_1"><input type="checkbox" id="setup_already_1" name="setup_already" value="Google Search Console" data-group="setup_already"><span>Google Search Console</span></label><label class="choice" for="setup_already_2"><input type="checkbox" id="setup_already_2" name="setup_already" value="Google Analytics" data-group="setup_already"><span>Google Analytics</span></label><label class="choice" for="setup_already_3"><input type="checkbox" id="setup_already_3" name="setup_already" value="Facebook or Instagram page" data-group="setup_already"><span>Facebook or Instagram page</span></label><label class="choice" for="setup_already_4"><input type="checkbox" id="setup_already_4" name="setup_already" value="Other directories (Yelp, Bing Places, etc.)" data-group="setup_already"><span>Other directories (Yelp, Bing Places, etc.)</span></label></div></fieldset>
-</section>
-<section class="card" id="section-8">
-  <h2>8. SEO and launch</h2>
-  <div class="field"><label for="pages_to_keep">43. If this is a redesign, are there pages that rank well or bring traffic that we must keep?</label><textarea id="pages_to_keep" name="pages_to_keep" rows="3"></textarea></div>
-<div class="field"><label for="ongoing_seo">44. Do you want ongoing SEO, AI visibility or maintenance after launch?</label><textarea id="ongoing_seo" name="ongoing_seo" rows="3"></textarea></div>
-<div class="field"><label for="legal_pages">45. Any legal pages needed? (privacy policy, terms, cookie notice)</label><input id="legal_pages" name="legal_pages" type="text"></div>
-</section>
-<section class="card" id="section-9">
-  <h2>9. Timeline and budget</h2>
-  <div class="field"><label for="launch_date">46. Ideal launch date, and is it a hard deadline? <span class="req">*</span></label><input id="launch_date" name="launch_date" type="text" required></div>
-<fieldset class="field"><legend>47. Budget range <span class="req">*</span></legend><div class="choices"><label class="choice" for="budget_0"><input type="radio" id="budget_0" name="budget" value="Under $500" required><span>Under $500</span></label><label class="choice" for="budget_1"><input type="radio" id="budget_1" name="budget" value="$500 to $1,500"><span>$500 to $1,500</span></label><label class="choice" for="budget_2"><input type="radio" id="budget_2" name="budget" value="$1,500 to $3,000"><span>$1,500 to $3,000</span></label><label class="choice" for="budget_3"><input type="radio" id="budget_3" name="budget" value="$3,000 to $6,000"><span>$3,000 to $6,000</span></label><label class="choice" for="budget_4"><input type="radio" id="budget_4" name="budget" value="$6,000+"><span>$6,000+</span></label></div></fieldset>
-<div class="field"><label for="update_pref">48. How do you prefer to get updates? (email, WhatsApp, Slack, video call)</label><input id="update_pref" name="update_pref" type="text"></div>
-<div class="field"><label for="kickoff_times">49. Best days and times for a kickoff call (include your time zone)</label><input id="kickoff_times" name="kickoff_times" type="text"></div>
-</section>
-<section class="card" id="section-10">
-  <h2>10. Anything else</h2>
-  <div class="field"><label for="anything_else">50. Anything else we should know?</label><textarea id="anything_else" name="anything_else" rows="5"></textarea></div>
-</section>
-  <div class="warn" role="note"><strong>Please do NOT put passwords in this form.</strong> We'll send a secure way to share access, or you can add us as a user or collaborator.</div>
-  <section class="next">
-    <h2>What happens next</h2>
-    <ol>
-      <li>We review your answers within 1 business day.</li>
-      <li>We book a short kickoff call to confirm scope.</li>
-      <li>You get a sitemap and design direction for approval before we build.</li>
-    </ol>
+
+  <section class="step on card" data-step="1" data-title="About you">
+    <h2>About you</h2>
+    <p class="lead">How I should reach you, and the business this site is for.</p>
+    <div class="field"><label for="full_name">Your full name <span class="req">*</span></label><input id="full_name" name="full_name" type="text" required autocomplete="name"></div>
+    <div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" required autocomplete="email"></div>
+    <div class="field"><label for="phone_whatsapp">Phone or WhatsApp <span class="opt">(optional)</span></label><input id="phone_whatsapp" name="phone_whatsapp" type="tel" autocomplete="tel"></div>
+    <div class="field"><label for="business_name">Business name <span class="req">*</span></label><input id="business_name" name="business_name" type="text" required autocomplete="organization"><p class="help">Exactly as it appears on Google, if you have a profile.</p></div>
+    <div class="field"><label for="business_address">Address or service area <span class="opt">(optional)</span></label><textarea id="business_address" name="business_address" rows="2" placeholder="Street address, or write service area only and the cities you serve."></textarea></div>
   </section>
-  <div class="actions"><button class="btn" type="submit" id="submitBtn">Submit intake form</button><p class="err" id="formError" hidden></p></div>
+
+  <section class="step card" data-step="2" data-title="Your business">
+    <h2>Your business</h2>
+    <p class="lead">What you sell, who it is for, and who you compete with.</p>
+    <div class="field"><label for="products_services">What do you do, and what are your main services? <span class="req">*</span></label><textarea id="products_services" name="products_services" rows="4" required placeholder="A sentence on what you do, then your main services, most important first."></textarea></div>
+    <div class="field"><label for="ideal_customer">Who is your ideal customer? <span class="opt">(optional)</span></label><textarea id="ideal_customer" name="ideal_customer" rows="3" placeholder="Age, location, type of business or budget, if you know."></textarea></div>
+    <div class="field"><label for="competitors">Top 2 or 3 competitors <span class="opt">(optional)</span></label><textarea id="competitors" name="competitors" rows="3" placeholder="Names or URLs."></textarea></div>
+  </section>
+
+  <section class="step card" data-step="3" data-title="The website">
+    <h2>The website</h2>
+    <p class="lead">What this site needs to do, and what to include.</p>
+    <fieldset class="field"><legend>Is this a new website or a redesign? <span class="opt">(optional)</span></legend><div class="chips"><label class="chip" for="site_type_0"><input type="radio" id="site_type_0" name="site_type" value="New website"><span>New website</span></label><label class="chip" for="site_type_1"><input type="radio" id="site_type_1" name="site_type" value="Redesign of an existing one"><span>Redesign of an existing one</span></label></div></fieldset>
+    <div class="field hidden" id="currentUrlWrap">
+      <label for="current_url">Current website URL <span class="opt">(optional)</span></label>
+      <input id="current_url" name="current_url" type="url" placeholder="https://">
+    </div>
+    <fieldset class="field" data-required-group="main_goals"><legend>Main goal of the site <span class="req">*</span></legend><div class="chips"><label class="chip" for="main_goals_0"><input type="checkbox" id="main_goals_0" name="main_goals" value="Get calls or quote requests"><span>Get calls or quote requests</span></label><label class="chip" for="main_goals_1"><input type="checkbox" id="main_goals_1" name="main_goals" value="Book appointments"><span>Book appointments</span></label><label class="chip" for="main_goals_2"><input type="checkbox" id="main_goals_2" name="main_goals" value="Sell products online"><span>Sell products online</span></label><label class="chip" for="main_goals_3"><input type="checkbox" id="main_goals_3" name="main_goals" value="Build trust and credibility"><span>Build trust and credibility</span></label><label class="chip" for="main_goals_4"><input type="checkbox" id="main_goals_4" name="main_goals" value="Rank on Google and show up in AI answers"><span>Rank on Google and show up in AI answers</span></label><label class="chip" for="main_goals_5"><input type="checkbox" id="main_goals_5" name="main_goals" value="Other"><span>Other</span></label></div><p class="help">Pick all that apply.</p></fieldset>
+    <fieldset class="field"><legend>The one action you want visitors to take <span class="opt">(optional)</span></legend><div class="chips"><label class="chip" for="one_action_0"><input type="radio" id="one_action_0" name="one_action" value="Call"><span>Call</span></label><label class="chip" for="one_action_1"><input type="radio" id="one_action_1" name="one_action" value="Fill a form"><span>Fill a form</span></label><label class="chip" for="one_action_2"><input type="radio" id="one_action_2" name="one_action" value="Book"><span>Book</span></label><label class="chip" for="one_action_3"><input type="radio" id="one_action_3" name="one_action" value="Buy"><span>Buy</span></label><label class="chip" for="one_action_4"><input type="radio" id="one_action_4" name="one_action" value="Other"><span>Other</span></label></div></fieldset>
+    <fieldset class="field"><legend>Pages you need <span class="opt">(optional)</span></legend><div class="chips"><label class="chip" for="pages_needed_0"><input type="checkbox" id="pages_needed_0" name="pages_needed" value="Home"><span>Home</span></label><label class="chip" for="pages_needed_1"><input type="checkbox" id="pages_needed_1" name="pages_needed" value="About"><span>About</span></label><label class="chip" for="pages_needed_2"><input type="checkbox" id="pages_needed_2" name="pages_needed" value="Services"><span>Services</span></label><label class="chip" for="pages_needed_3"><input type="checkbox" id="pages_needed_3" name="pages_needed" value="Service area or location pages"><span>Service area or location pages</span></label><label class="chip" for="pages_needed_4"><input type="checkbox" id="pages_needed_4" name="pages_needed" value="Contact"><span>Contact</span></label><label class="chip" for="pages_needed_5"><input type="checkbox" id="pages_needed_5" name="pages_needed" value="Blog"><span>Blog</span></label><label class="chip" for="pages_needed_6"><input type="checkbox" id="pages_needed_6" name="pages_needed" value="FAQ"><span>FAQ</span></label><label class="chip" for="pages_needed_7"><input type="checkbox" id="pages_needed_7" name="pages_needed" value="Reviews or testimonials"><span>Reviews or testimonials</span></label><label class="chip" for="pages_needed_8"><input type="checkbox" id="pages_needed_8" name="pages_needed" value="Portfolio or case studies"><span>Portfolio or case studies</span></label><label class="chip" for="pages_needed_9"><input type="checkbox" id="pages_needed_9" name="pages_needed" value="Pricing"><span>Pricing</span></label><label class="chip" for="pages_needed_10"><input type="checkbox" id="pages_needed_10" name="pages_needed" value="Shop"><span>Shop</span></label><label class="chip" for="pages_needed_11"><input type="checkbox" id="pages_needed_11" name="pages_needed" value="Other"><span>Other</span></label></div><p class="help">Pick all that apply.</p></fieldset>
+    <fieldset class="field"><legend>Must-have features <span class="opt">(optional)</span></legend><div class="chips"><label class="chip" for="features_needed_0"><input type="checkbox" id="features_needed_0" name="features_needed" value="Contact or quote form"><span>Contact or quote form</span></label><label class="chip" for="features_needed_1"><input type="checkbox" id="features_needed_1" name="features_needed" value="Online booking or calendar"><span>Online booking or calendar</span></label><label class="chip" for="features_needed_2"><input type="checkbox" id="features_needed_2" name="features_needed" value="Live chat or WhatsApp button"><span>Live chat or WhatsApp button</span></label><label class="chip" for="features_needed_3"><input type="checkbox" id="features_needed_3" name="features_needed" value="Online payments or e-commerce"><span>Online payments or e-commerce</span></label><label class="chip" for="features_needed_4"><input type="checkbox" id="features_needed_4" name="features_needed" value="Newsletter signup"><span>Newsletter signup</span></label><label class="chip" for="features_needed_5"><input type="checkbox" id="features_needed_5" name="features_needed" value="Google Maps embed"><span>Google Maps embed</span></label><label class="chip" for="features_needed_6"><input type="checkbox" id="features_needed_6" name="features_needed" value="Google reviews feed"><span>Google reviews feed</span></label><label class="chip" for="features_needed_7"><input type="checkbox" id="features_needed_7" name="features_needed" value="Multi-language"><span>Multi-language</span></label><label class="chip" for="features_needed_8"><input type="checkbox" id="features_needed_8" name="features_needed" value="Member login"><span>Member login</span></label><label class="chip" for="features_needed_9"><input type="checkbox" id="features_needed_9" name="features_needed" value="Other"><span>Other</span></label></div><p class="help">Pick all that apply.</p></fieldset>
+  </section>
+
+  <section class="step card" data-step="4" data-title="Brand and content">
+    <h2>Brand and content</h2>
+    <p class="lead">Look, feel, and who writes the words.</p>
+    <div class="field"><label for="sites_you_like">Sites you like, and what you like about them <span class="opt">(optional)</span></label><textarea id="sites_you_like" name="sites_you_like" rows="3" placeholder="2 or 3 URLs, plus a short note on each."></textarea></div>
+    <fieldset class="field"><legend>Do you have a logo? <span class="opt">(optional)</span></legend><div class="chips"><label class="chip" for="has_logo_0"><input type="radio" id="has_logo_0" name="has_logo" value="Yes"><span>Yes</span></label><label class="chip" for="has_logo_1"><input type="radio" id="has_logo_1" name="has_logo" value="No"><span>No</span></label><label class="chip" for="has_logo_2"><input type="radio" id="has_logo_2" name="has_logo" value="Not sure"><span>Not sure</span></label></div></fieldset>
+    <div class="field hidden" id="logoLinkWrap">
+      <label for="logo_files_link">Link to your logo or files <span class="opt">(optional)</span></label>
+      <input id="logo_files_link" name="logo_files_link" type="url" placeholder="https://">
+      <p class="help">Google Drive, Dropbox, or a similar link. SVG or PNG is preferred for logos.</p>
+    </div>
+    <fieldset class="field"><legend>Do you have photos and videos, or need stock images? <span class="opt">(optional)</span></legend><div class="chips"><label class="chip" for="photos_videos_0"><input type="radio" id="photos_videos_0" name="photos_videos" value="I have my own photos and videos"><span>I have my own photos and videos</span></label><label class="chip" for="photos_videos_1"><input type="radio" id="photos_videos_1" name="photos_videos" value="I need stock images"><span>I need stock images</span></label><label class="chip" for="photos_videos_2"><input type="radio" id="photos_videos_2" name="photos_videos" value="A mix of both"><span>A mix of both</span></label><label class="chip" for="photos_videos_3"><input type="radio" id="photos_videos_3" name="photos_videos" value="Not sure"><span>Not sure</span></label></div></fieldset>
+    <fieldset class="field"><legend>Who will write the page text? <span class="opt">(optional)</span></legend><div class="chips"><label class="chip" for="who_writes_0"><input type="radio" id="who_writes_0" name="who_writes" value="I will provide all text"><span>I will provide all text</span></label><label class="chip" for="who_writes_1"><input type="radio" id="who_writes_1" name="who_writes" value="I have some text, please improve it"><span>I have some text, please improve it</span></label><label class="chip" for="who_writes_2"><input type="radio" id="who_writes_2" name="who_writes" value="Please write it for me (SEO copywriting)"><span>Please write it for me (SEO copywriting)</span></label></div></fieldset>
+  </section>
+
+  <section class="step card" data-step="5" data-title="Launch">
+    <h2>Launch</h2>
+    <p class="lead">Domain, hosting, timing, and budget.</p>
+    <fieldset class="field"><legend>Do you already own a domain? <span class="opt">(optional)</span></legend><div class="chips"><label class="chip" for="domain_status_0"><input type="radio" id="domain_status_0" name="domain_status" value="Yes"><span>Yes</span></label><label class="chip" for="domain_status_1"><input type="radio" id="domain_status_1" name="domain_status" value="No"><span>No</span></label><label class="chip" for="domain_status_2"><input type="radio" id="domain_status_2" name="domain_status" value="Not sure"><span>Not sure</span></label></div></fieldset>
+    <div class="field hidden" id="domainWrap">
+      <label for="domain">Domain name and where it is registered <span class="opt">(optional)</span></label>
+      <input id="domain" name="domain" type="text" placeholder="example.com, GoDaddy, Namecheap, Cloudflare...">
+    </div>
+    <fieldset class="field"><legend>Do you already have hosting? <span class="opt">(optional)</span></legend><div class="chips"><label class="chip" for="hosting_status_0"><input type="radio" id="hosting_status_0" name="hosting_status" value="Yes"><span>Yes</span></label><label class="chip" for="hosting_status_1"><input type="radio" id="hosting_status_1" name="hosting_status" value="No"><span>No</span></label><label class="chip" for="hosting_status_2"><input type="radio" id="hosting_status_2" name="hosting_status" value="Not sure"><span>Not sure</span></label></div></fieldset>
+    <div class="field hidden" id="hostingWrap">
+      <label for="hosting">Hosting provider <span class="opt">(optional)</span></label>
+      <input id="hosting" name="hosting" type="text" placeholder="Provider name, if you know it.">
+    </div>
+    <fieldset class="field"><legend>Preferred platform <span class="opt">(optional)</span></legend><div class="chips"><label class="chip" for="platform_0"><input type="radio" id="platform_0" name="platform" value="WordPress"><span>WordPress</span></label><label class="chip" for="platform_1"><input type="radio" id="platform_1" name="platform" value="Shopify"><span>Shopify</span></label><label class="chip" for="platform_2"><input type="radio" id="platform_2" name="platform" value="Webflow"><span>Webflow</span></label><label class="chip" for="platform_3"><input type="radio" id="platform_3" name="platform" value="Custom / Next.js"><span>Custom / Next.js</span></label><label class="chip" for="platform_4"><input type="radio" id="platform_4" name="platform" value="You decide"><span>You decide</span></label></div></fieldset>
+    <div class="field"><label for="launch_date">Ideal launch date, and is it a hard deadline? <span class="opt">(optional)</span></label><input id="launch_date" name="launch_date" type="text" placeholder="Month or date, and whether it is a hard deadline."></div>
+    <fieldset class="field"><legend>Budget range <span class="opt">(optional)</span></legend><div class="chips"><label class="chip" for="budget_0"><input type="radio" id="budget_0" name="budget" value="Under $500"><span>Under $500</span></label><label class="chip" for="budget_1"><input type="radio" id="budget_1" name="budget" value="$500 to $1,500"><span>$500 to $1,500</span></label><label class="chip" for="budget_2"><input type="radio" id="budget_2" name="budget" value="$1,500 to $3,000"><span>$1,500 to $3,000</span></label><label class="chip" for="budget_3"><input type="radio" id="budget_3" name="budget" value="$3,000 to $6,000"><span>$3,000 to $6,000</span></label><label class="chip" for="budget_4"><input type="radio" id="budget_4" name="budget" value="$6,000+"><span>$6,000+</span></label></div></fieldset>
+    <div class="field"><label for="anything_else">Anything else I should know? <span class="opt">(optional)</span></label><textarea id="anything_else" name="anything_else" rows="4"></textarea></div>
+    <div class="warn" role="note"><strong>Please do NOT put passwords in this form.</strong> I will send a secure way to share access, or you can add me as a user or collaborator.</div>
+  </section>
+
+  <div class="actions">
+    <button class="btn secondary" type="button" id="backBtn" hidden>Back</button>
+    <button class="btn" type="button" id="nextBtn">Continue</button>
+    <button class="btn" type="submit" id="submitBtn" hidden>Submit intake form</button>
+    <p class="err" id="formError" hidden></p>
+  </div>
 </form>
 <footer class="site"><div class="wrap">
   <a class="wordmark" href="https://www.seanguillermo.com">
@@ -197,50 +182,81 @@ footer.site a:hover{text-decoration:underline}
 <script>
 (function(){
   const form = document.getElementById('intake');
+  const steps = Array.from(document.querySelectorAll('.step'));
   const bar = document.getElementById('bar');
   const label = document.getElementById('progLabel');
-  const sections = Array.from(document.querySelectorAll('section.card'));
+  const backBtn = document.getElementById('backBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const submitBtn = document.getElementById('submitBtn');
   const errorBox = document.getElementById('formError');
-  function updateProgress(){
-    const y = window.scrollY + 140;
-    let current = 1;
-    sections.forEach((s,i) => { if (s.offsetTop <= y) current = i+1; });
-    bar.style.width = (current / sections.length * 100) + '%';
-    label.textContent = 'Section ' + current + ' of ' + sections.length;
+  let current = 1;
+  const total = steps.length;
+
+  function show(n){
+    current = n;
+    steps.forEach((s) => s.classList.toggle('on', Number(s.dataset.step) === n));
+    const title = steps.find((s) => Number(s.dataset.step) === n)?.dataset.title || '';
+    label.textContent = 'Step ' + n + ' of ' + total + (title ? ': ' + title : '');
+    bar.style.width = (n / total * 100) + '%';
+    backBtn.hidden = n === 1;
+    nextBtn.hidden = n === total;
+    submitBtn.hidden = n !== total;
+    errorBox.hidden = true;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  window.addEventListener('scroll', updateProgress, {passive:true});
-  updateProgress();
-  document.querySelectorAll('input[data-other-for]').forEach(cb => {
-    const target = document.getElementById(cb.getAttribute('data-other-for'));
-    if (!target) return;
-    cb.addEventListener('change', () => {
-      target.disabled = !cb.checked;
-      if (!cb.checked) target.value = '';
-      else target.focus();
-    });
-  });
+
   function groupChecked(name){
     return Array.from(form.querySelectorAll('input[name="'+name+'"]:checked')).length > 0;
   }
+
+  function validateStep(n){
+    const step = steps.find((s) => Number(s.dataset.step) === n);
+    const missing = [];
+    step.querySelectorAll('input[required], textarea[required]').forEach((el) => {
+      if (!String(el.value || '').trim()) missing.push(el);
+    });
+    step.querySelectorAll('fieldset[data-required-group]').forEach((fs) => {
+      const name = fs.getAttribute('data-required-group');
+      if (name && !groupChecked(name)) missing.push(fs);
+    });
+    if (missing.length){
+      if (form.reportValidity) form.reportValidity();
+      errorBox.textContent = 'Please fill in the required fields marked * before continuing.';
+      errorBox.hidden = false;
+      const first = missing[0];
+      if (first && first.scrollIntoView) first.scrollIntoView({ behavior:'smooth', block:'center' });
+      return false;
+    }
+    return true;
+  }
+
+  function toggle(wrapId, checked){
+    const wrap = document.getElementById(wrapId);
+    if (!wrap) return;
+    wrap.classList.toggle('hidden', !checked);
+  }
+  form.querySelectorAll('input[name="site_type"]').forEach((el) => {
+    el.addEventListener('change', () => toggle('currentUrlWrap', el.value.indexOf('Redesign') !== -1 && el.checked));
+  });
+  form.querySelectorAll('input[name="has_logo"]').forEach((el) => {
+    el.addEventListener('change', () => toggle('logoLinkWrap', el.value === 'Yes' && el.checked));
+  });
+  form.querySelectorAll('input[name="domain_status"]').forEach((el) => {
+    el.addEventListener('change', () => toggle('domainWrap', el.value === 'Yes' && el.checked));
+  });
+  form.querySelectorAll('input[name="hosting_status"]').forEach((el) => {
+    el.addEventListener('change', () => toggle('hostingWrap', el.value === 'Yes' && el.checked));
+  });
+
+  nextBtn.addEventListener('click', () => { if (validateStep(current) && current < total) show(current + 1); });
+  backBtn.addEventListener('click', () => { if (current > 1) show(current - 1); });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (!validateStep(current)) return;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
     errorBox.hidden = true;
-    const missing = [];
-    form.querySelectorAll('fieldset[data-required-group]').forEach(fs => {
-      const name = fs.getAttribute('data-required-group');
-      if (name && !groupChecked(name)) missing.push(name);
-    });
-    if (!form.checkValidity() || missing.length){
-      form.reportValidity();
-      errorBox.textContent = 'Please fill in the required fields marked * before submitting.';
-      errorBox.hidden = false;
-      const first = form.querySelector(':invalid');
-      if (first) first.scrollIntoView({behavior:'smooth', block:'center'});
-      return;
-    }
-    const btn = document.getElementById('submitBtn');
-    btn.disabled = true;
-    btn.textContent = 'Sending...';
     try {
       const data = new FormData(form);
       const res = await fetch('/api/submit', { method:'POST', body: data, headers: { 'Accept':'application/json' } });
@@ -250,10 +266,11 @@ footer.site a:hover{text-decoration:underline}
     } catch (err) {
       errorBox.textContent = 'Something went wrong. Please try again, or email inbox@seanguillermo.com.';
       errorBox.hidden = false;
-      btn.disabled = false;
-      btn.textContent = 'Submit intake form';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit intake form';
     }
   });
+  show(1);
 })();
 </script>
 </body>
