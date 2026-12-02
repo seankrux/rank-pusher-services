@@ -227,6 +227,13 @@ footer.site a:hover{text-decoration:underline}
       if (first && first.scrollIntoView) first.scrollIntoView({ behavior:'smooth', block:'center' });
       return false;
     }
+    const email = step.querySelector('#email');
+    if (email && (email.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()))) {
+      errorBox.textContent = 'Please enter a valid email.';
+      errorBox.hidden = false;
+      email.focus();
+      return false;
+    }
     return true;
   }
 
