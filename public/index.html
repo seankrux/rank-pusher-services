@@ -254,6 +254,10 @@ footer.site a:hover{text-decoration:underline}
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!validateStep(current)) return;
+    if (current < total) {
+      show(current + 1);
+      return;
+    }
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
     errorBox.hidden = true;
