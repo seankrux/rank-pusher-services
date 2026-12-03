@@ -189,6 +189,8 @@ footer.site a:hover{text-decoration:underline}
   const nextBtn = document.getElementById('nextBtn');
   const submitBtn = document.getElementById('submitBtn');
   const errorBox = document.getElementById('formError');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const scrollBehavior = () => reduceMotion.matches ? 'instant' : 'smooth';
   let current = 1;
   const total = steps.length;
 
@@ -202,7 +204,7 @@ footer.site a:hover{text-decoration:underline}
     nextBtn.hidden = n === total;
     submitBtn.hidden = n !== total;
     errorBox.hidden = true;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
   }
 
   function groupChecked(name){
@@ -224,7 +226,7 @@ footer.site a:hover{text-decoration:underline}
       errorBox.textContent = 'Please fill in the required fields marked * before continuing.';
       errorBox.hidden = false;
       const first = missing[0];
-      if (first && first.scrollIntoView) first.scrollIntoView({ behavior:'smooth', block:'center' });
+      if (first && first.scrollIntoView) first.scrollIntoView({ behavior: scrollBehavior(), block:'center' });
       return false;
     }
     return true;
