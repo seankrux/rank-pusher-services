@@ -99,7 +99,7 @@ footer.site a:hover{text-decoration:underline}
   <div class="hp" aria-hidden="true"><label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
 
   <section class="step on card" data-step="1" data-title="About you">
-    <h2>About you</h2>
+    <h2 tabindex="-1">About you</h2>
     <p class="lead">How I should reach you, and the business this site is for.</p>
     <div class="field"><label for="full_name">Your full name <span class="req">*</span></label><input id="full_name" name="full_name" type="text" required autocomplete="name"></div>
     <div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" required autocomplete="email"></div>
@@ -109,7 +109,7 @@ footer.site a:hover{text-decoration:underline}
   </section>
 
   <section class="step card" data-step="2" data-title="Your business">
-    <h2>Your business</h2>
+    <h2 tabindex="-1">Your business</h2>
     <p class="lead">What you sell, who it is for, and who you compete with.</p>
     <div class="field"><label for="products_services">What do you do, and what are your main services? <span class="req">*</span></label><textarea id="products_services" name="products_services" rows="4" required placeholder="A sentence on what you do, then your main services, most important first."></textarea></div>
     <div class="field"><label for="ideal_customer">Who is your ideal customer? <span class="opt">(optional)</span></label><textarea id="ideal_customer" name="ideal_customer" rows="3" placeholder="Age, location, type of business or budget, if you know."></textarea></div>
@@ -117,7 +117,7 @@ footer.site a:hover{text-decoration:underline}
   </section>
 
   <section class="step card" data-step="3" data-title="The website">
-    <h2>The website</h2>
+    <h2 tabindex="-1">The website</h2>
     <p class="lead">What this site needs to do, and what to include.</p>
     <fieldset class="field"><legend>Is this a new website or a redesign? <span class="opt">(optional)</span></legend><div class="chips"><label class="chip" for="site_type_0"><input type="radio" id="site_type_0" name="site_type" value="New website"><span>New website</span></label><label class="chip" for="site_type_1"><input type="radio" id="site_type_1" name="site_type" value="Redesign of an existing one"><span>Redesign of an existing one</span></label></div></fieldset>
     <div class="field hidden" id="currentUrlWrap">
@@ -131,7 +131,7 @@ footer.site a:hover{text-decoration:underline}
   </section>
 
   <section class="step card" data-step="4" data-title="Brand and content">
-    <h2>Brand and content</h2>
+    <h2 tabindex="-1">Brand and content</h2>
     <p class="lead">Look, feel, and who writes the words.</p>
     <div class="field"><label for="sites_you_like">Sites you like, and what you like about them <span class="opt">(optional)</span></label><textarea id="sites_you_like" name="sites_you_like" rows="3" placeholder="2 or 3 URLs, plus a short note on each."></textarea></div>
     <fieldset class="field"><legend>Do you have a logo? <span class="opt">(optional)</span></legend><div class="chips"><label class="chip" for="has_logo_0"><input type="radio" id="has_logo_0" name="has_logo" value="Yes"><span>Yes</span></label><label class="chip" for="has_logo_1"><input type="radio" id="has_logo_1" name="has_logo" value="No"><span>No</span></label><label class="chip" for="has_logo_2"><input type="radio" id="has_logo_2" name="has_logo" value="Not sure"><span>Not sure</span></label></div></fieldset>
@@ -145,7 +145,7 @@ footer.site a:hover{text-decoration:underline}
   </section>
 
   <section class="step card" data-step="5" data-title="Launch">
-    <h2>Launch</h2>
+    <h2 tabindex="-1">Launch</h2>
     <p class="lead">Domain, hosting, timing, and budget.</p>
     <fieldset class="field"><legend>Do you already own a domain? <span class="opt">(optional)</span></legend><div class="chips"><label class="chip" for="domain_status_0"><input type="radio" id="domain_status_0" name="domain_status" value="Yes"><span>Yes</span></label><label class="chip" for="domain_status_1"><input type="radio" id="domain_status_1" name="domain_status" value="No"><span>No</span></label><label class="chip" for="domain_status_2"><input type="radio" id="domain_status_2" name="domain_status" value="Not sure"><span>Not sure</span></label></div></fieldset>
     <div class="field hidden" id="domainWrap">
@@ -193,9 +193,11 @@ footer.site a:hover{text-decoration:underline}
   const total = steps.length;
 
   function show(n){
+    const changed = current !== n;
     current = n;
-    steps.forEach((s) => s.classList.toggle('on', Number(s.dataset.step) === n));
-    const title = steps.find((s) => Number(s.dataset.step) === n)?.dataset.title || '';
+    const activeStep = steps.find((s) => Number(s.dataset.step) === n);
+    steps.forEach((s) => s.classList.toggle('on', s === activeStep));
+    const title = activeStep?.dataset.title || '';
     label.textContent = 'Step ' + n + ' of ' + total + (title ? ': ' + title : '');
     bar.style.width = (n / total * 100) + '%';
     backBtn.hidden = n === 1;
@@ -203,6 +205,7 @@ footer.site a:hover{text-decoration:underline}
     submitBtn.hidden = n !== total;
     errorBox.hidden = true;
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (changed) activeStep?.querySelector('h2')?.focus({ preventScroll: true });
   }
 
   function groupChecked(name){
