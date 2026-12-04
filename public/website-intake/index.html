@@ -70,6 +70,7 @@ button.btn{background:var(--accent);color:var(--bg);font-weight:700;padding:13px
 button.btn.secondary{background:transparent;color:#fff;border:1px solid var(--line)}
 button.btn:disabled{opacity:.6;cursor:wait}
 .err{color:#f87171;font-size:14px;margin:8px 0 0;width:100%}
+.err:empty{position:absolute}
 footer.site{border-top:1px solid var(--border);padding:32px 20px;color:var(--muted);font-size:14px}
 footer.site .wordmark{margin-bottom:12px;font-size:1.35rem}
 footer.site p{margin:0 0 8px}
@@ -168,7 +169,7 @@ footer.site a:hover{text-decoration:underline}
     <button class="btn secondary" type="button" id="backBtn" hidden>Back</button>
     <button class="btn" type="button" id="nextBtn">Continue</button>
     <button class="btn" type="submit" id="submitBtn" hidden>Submit intake form</button>
-    <p class="err" id="formError" hidden></p>
+    <p class="err" id="formError" role="alert" aria-atomic="true"></p>
   </div>
 </form>
 <footer class="site"><div class="wrap">
@@ -201,7 +202,7 @@ footer.site a:hover{text-decoration:underline}
     backBtn.hidden = n === 1;
     nextBtn.hidden = n === total;
     submitBtn.hidden = n !== total;
-    errorBox.hidden = true;
+    errorBox.textContent = '';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -222,7 +223,6 @@ footer.site a:hover{text-decoration:underline}
     if (missing.length){
       if (form.reportValidity) form.reportValidity();
       errorBox.textContent = 'Please fill in the required fields marked * before continuing.';
-      errorBox.hidden = false;
       const first = missing[0];
       if (first && first.scrollIntoView) first.scrollIntoView({ behavior:'smooth', block:'center' });
       return false;
@@ -256,7 +256,7 @@ footer.site a:hover{text-decoration:underline}
     if (!validateStep(current)) return;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
-    errorBox.hidden = true;
+    errorBox.textContent = '';
     try {
       const data = new FormData(form);
       const res = await fetch('/api/submit', { method:'POST', body: data, headers: { 'Accept':'application/json' } });
@@ -265,7 +265,6 @@ footer.site a:hover{text-decoration:underline}
       window.location.href = json.redirect || '/success';
     } catch (err) {
       errorBox.textContent = 'Something went wrong. Please try again, or email inbox@seanguillermo.com.';
-      errorBox.hidden = false;
       submitBtn.disabled = false;
       submitBtn.textContent = 'Submit intake form';
     }
