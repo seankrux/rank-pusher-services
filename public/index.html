@@ -220,10 +220,14 @@ footer.site a:hover{text-decoration:underline}
       if (name && !groupChecked(name)) missing.push(fs);
     });
     if (missing.length){
-      if (form.reportValidity) form.reportValidity();
       errorBox.textContent = 'Please fill in the required fields marked * before continuing.';
       errorBox.hidden = false;
       const first = missing[0];
+      const control = first.matches('fieldset') ? first.querySelector('input') : first;
+      if (control) {
+        control.focus({ preventScroll: true });
+        if (control.reportValidity) control.reportValidity();
+      }
       if (first && first.scrollIntoView) first.scrollIntoView({ behavior:'smooth', block:'center' });
       return false;
     }
