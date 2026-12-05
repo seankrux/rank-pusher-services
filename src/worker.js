@@ -147,7 +147,12 @@ function normalize(raw) {
 }
 
 async function handleSubmit(request, env) {
-  const data = await readBody(request);
+  let data;
+  try {
+    data = await readBody(request);
+  } catch {
+    return json({ error: "Could not read your intake. Check the form and try again." }, 400);
+  }
   if (data.company_website) {
     return json({ ok: true, redirect: "/success" });
   }
