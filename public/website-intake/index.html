@@ -92,7 +92,7 @@ footer.site a:hover{text-decoration:underline}
   <p>A short intake so I can scope your website build. I am Sean Guillermo, 14 years in SEO (since 2012). I help with SEO, AI visibility, and automation. Fields marked * are required. If you are not sure, skip it or pick Not sure.</p>
 </div></section>
 <div class="wrap">
-  <div class="progress"><div class="bar" aria-hidden="true"><span id="bar"></span></div></div>
+  <div class="progress"><div class="bar" role="progressbar" aria-label="Website intake progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="Step 1 of 5: About you"><span id="bar"></span></div></div>
   <div class="step-label" id="progLabel">Step 1 of 5: About you</div>
 </div>
 <form class="wrap" id="intake" method="post" action="/api/submit" novalidate>
@@ -184,6 +184,7 @@ footer.site a:hover{text-decoration:underline}
   const form = document.getElementById('intake');
   const steps = Array.from(document.querySelectorAll('.step'));
   const bar = document.getElementById('bar');
+  const progress = bar.parentElement;
   const label = document.getElementById('progLabel');
   const backBtn = document.getElementById('backBtn');
   const nextBtn = document.getElementById('nextBtn');
@@ -197,6 +198,9 @@ footer.site a:hover{text-decoration:underline}
     steps.forEach((s) => s.classList.toggle('on', Number(s.dataset.step) === n));
     const title = steps.find((s) => Number(s.dataset.step) === n)?.dataset.title || '';
     label.textContent = 'Step ' + n + ' of ' + total + (title ? ': ' + title : '');
+    progress.setAttribute('aria-valuemax', String(total));
+    progress.setAttribute('aria-valuenow', String(n));
+    progress.setAttribute('aria-valuetext', label.textContent);
     bar.style.width = (n / total * 100) + '%';
     backBtn.hidden = n === 1;
     nextBtn.hidden = n === total;
