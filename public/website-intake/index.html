@@ -227,6 +227,15 @@ footer.site a:hover{text-decoration:underline}
       if (first && first.scrollIntoView) first.scrollIntoView({ behavior:'smooth', block:'center' });
       return false;
     }
+    const invalidLink = Array.from(step.querySelectorAll('input[type="url"]')).find((el) => {
+      return !el.disabled && !el.closest('.hidden') && el.validity.typeMismatch;
+    });
+    if (invalidLink){
+      errorBox.textContent = 'Enter a full URL, including https://, or leave that field blank.';
+      errorBox.hidden = false;
+      invalidLink.focus();
+      return false;
+    }
     return true;
   }
 
